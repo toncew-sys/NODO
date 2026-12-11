@@ -1,6 +1,6 @@
-﻿# NODO - Lanzador portable desde GitHub (Windows PowerShell 5.1+)
+﻿$ErrorActionPreference = 'Stop'
+# NODO - Lanzador portable desde GitHub (Windows PowerShell 5.1+)
 # Descarga a TEMP, ejecuta NODO y elimina la copia temporal al cerrar.
-$ErrorActionPreference = 'Stop'
 $repo = 'toncew-sys/NODO'
 $branch = 'main'
 $tempRoot = Join-Path $env:TEMP ('NODO-Portable-' + [guid]::NewGuid().ToString('N'))
@@ -15,6 +15,7 @@ try {
     Write-Host 'Descargando NODO desde GitHub...' -ForegroundColor Cyan
     $url = "https://github.com/$repo/archive/refs/heads/$branch.zip"
     Invoke-WebRequest -Uri $url -OutFile $zipPath -UseBasicParsing
+
     Write-Host 'Extrayendo archivos temporalmente...' -ForegroundColor Cyan
     Expand-Archive -LiteralPath $zipPath -DestinationPath $extractDir -Force
 
@@ -25,12 +26,15 @@ try {
         if (-not (Test-Path -LiteralPath (Join-Path $source $required))) { throw "Falta un componente requerido: $required" }
     }
 
-    # La aplicación conserva configuraciones y respaldos del usuario fuera de la carpeta temporal.
+    # Los datos del usuario se conservan fuera de la carpeta temporal.
     $dataHome = Join-Path $env:LOCALAPPDATA 'NODO-Data'
+    if (-not (Test-Path -LiteralPath $dataHome)) {
+        New-Item -ItemType Directory -Path $dataHome -Force | Out-Null
+    }
     $env:NODO_DATA_HOME = $dataHome
 
-    Write-Host 'Abriendo NODO. Windows puede solicitar confirmación de administrador...' -ForegroundColor Green
-    $arguments = '-NoProfile -ExecutionPolicy Bypass -STA -WindowStyle Hidden -File "{0}"' -f $launcher.FullName
+    Write-Host 'Abriendo NODO...' -ForegroundColor Green
+    $arguments = '-NoProfile -ExecutionPolicy Bypass -STA -File "{0}"' -f $launcher.FullName
     $process = Start-Process -FilePath 'powershell.exe' -Verb RunAs -ArgumentList $arguments -PassThru -Wait
     if ($process.ExitCode -ne 0) { Write-Warning ("NODO terminó con código {0}." -f $process.ExitCode) }
 }
