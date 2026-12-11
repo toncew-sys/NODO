@@ -1,5 +1,3 @@
-﻿# NODO - Lanzador portable desde GitHub
-# Descarga en TEMP, ejecuta y limpia los archivos temporales al cerrar.
 
 $ErrorActionPreference = 'Stop'
 
@@ -19,16 +17,18 @@ try {
     }
 
     if ($PSVersionTable.PSVersion -lt [version]'5.1') {
-        throw 'Se requiere Windows PowerShell 5.1 o superior.'
+        throw 'Se requiere PowerShell 5.1 o superior.'
     }
 
     [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
     New-Item -ItemType Directory -Path $tempRoot -Force | Out-Null
 
+    Write-Host ''
     Write-Host '====================================' -ForegroundColor Red
-    Write-Host '          NODO PORTABLE' -ForegroundColor White
+    Write-Host '            NODO PORTABLE' -ForegroundColor White
     Write-Host '====================================' -ForegroundColor Red
+    Write-Host ''
 
     Write-Host 'Descargando NODO desde GitHub...' -ForegroundColor Cyan
 
@@ -45,19 +45,12 @@ try {
         Select-Object -First 1
 
     if (-not $launcher) {
-        throw 'No se encontró Launch-NODO.ps1 en el repositorio.'
+        throw 'No se encontro Launch-NODO.ps1.'
     }
 
     $source = $launcher.Directory.FullName
 
-    $requiredFiles = @(
-        'NODO.ps1',
-        'NODO.xaml',
-        'Modules',
-        'Config'
-    )
-
-    foreach ($item in $requiredFiles) {
+    foreach ($item in @('NODO.ps1', 'NODO.xaml', 'Modules', 'Config')) {
         $path = Join-Path $source $item
 
         if (-not (Test-Path -LiteralPath $path)) {
@@ -65,17 +58,14 @@ try {
         }
     }
 
-    # Los datos del usuario se guardan fuera de TEMP.
     $dataHome = Join-Path $env:LOCALAPPDATA 'NODO-Data'
 
-    New-Item -ItemType Directory -Path $dataHome -Force |
-        Out-Null
+    New-Item -ItemType Directory -Path $dataHome -Force | Out-Null
 
     $env:NODO_DATA_HOME = $dataHome
 
     Write-Host 'Iniciando NODO...' -ForegroundColor Green
 
-    # Ejecutar sin solicitar administrador automáticamente.
     $arguments = '-NoProfile -ExecutionPolicy Bypass -STA -File "{0}"' -f $launcher.FullName
 
     $process = Start-Process `
@@ -85,7 +75,7 @@ try {
         -Wait
 
     if ($process.ExitCode -ne 0) {
-        Write-Warning "NODO terminó con código $($process.ExitCode)."
+        Write-Warning "NODO termino con codigo $($process.ExitCode)."
     }
 }
 catch {
@@ -101,5 +91,5 @@ finally {
 
     Write-Host ''
     Write-Host 'Archivos temporales eliminados.' -ForegroundColor Green
-    Write-Host 'Los datos del usuario se conservan en NODO-Data.' -ForegroundColor DarkGray
+    Write-Host 'Los datos se conservan en NODO-Data.' -ForegroundColor DarkGray
 }
