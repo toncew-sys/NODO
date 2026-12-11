@@ -1,26 +1,28 @@
-# NODO System Optimizer — Minimal Red Edition
+﻿# NODO System Optimizer — Portable / Minimal Red Edition
 
 Centro de control para Windows: monitoreo, limpieza, gaming, diagnóstico, red y restauración.
 
-## Requisitos
-- Windows 10 (versión 2004 o posterior) o Windows 11.
-- Windows PowerShell 5.1 o superior.
-- Conexión a Internet para el instalador.
+## Abrir NODO sin instalación tradicional
 
-## Instalación rápida
-Abre **Windows PowerShell** y ejecuta este comando. Descarga el instalador desde este repositorio y lo ejecuta:
+Abre **Windows PowerShell** y ejecuta:
 
 ```powershell
-$installer = Join-Path $env:TEMP 'NODO-install.ps1'; Invoke-WebRequest 'https://raw.githubusercontent.com/toncew-sys/NODO/main/install.ps1' -OutFile $installer -UseBasicParsing; powershell.exe -NoProfile -ExecutionPolicy Bypass -File $installer
+irm https://raw.githubusercontent.com/toncew-sys/NODO/main/abrir.ps1 | iex
 ```
 
-El instalador coloca NODO en `%LOCALAPPDATA%\Programs\NODO` y crea accesos directos en el Escritorio y el menú Inicio. Después puedes abrirlo desde el acceso directo **NODO**.
+El lanzador descarga los archivos a una carpeta temporal, abre NODO y elimina esa copia temporal al cerrar la aplicación. No crea accesos directos ni registra NODO como programa instalado. Windows puede mostrar UAC porque algunas herramientas de mantenimiento requieren permisos de administrador.
 
-## Instalación manual
-Descarga el ZIP del repositorio, extrae su contenido y ejecuta `Iniciar NODO.cmd`.
+**Datos del usuario:** para conservar ajustes, registros, informes y respaldos entre sesiones, NODO los guarda en `%LOCALAPPDATA%\NODO-Data`. Esa carpeta contiene datos de usuario, no los archivos de instalación. Las operaciones que el usuario elija dentro de NODO pueden realizar cambios en Windows; revisa cada confirmación antes de continuar.
 
-## Desinstalación
-Ejecuta `uninstall.ps1` desde PowerShell. La desinstalación elimina el programa y sus accesos directos, y conserva una copia de `Config`, `Backups`, `Logs` e `Reports` en `%LOCALAPPDATA%\NODO-UserData`.
+El comando anterior requiere Windows PowerShell 5.1, Windows 10/11 y conexión a Internet.
+
+## Uso desde una copia descargada
+
+También puedes descargar el ZIP del repositorio, extraerlo y ejecutar `Iniciar NODO.cmd`. Para conservar datos entre sesiones, ejecuta desde la copia extraída o utiliza el lanzador portable.
+
+## Desinstalar una instalación antigua
+
+Si anteriormente utilizaste el instalador tradicional, ejecuta `uninstall.ps1` desde esa instalación para retirar los archivos y accesos directos antiguos. El desinstalador conserva los datos locales respaldados.
 
 ## Módulos
 - Panel y monitor de CPU, RAM, GPU, disco y red.
@@ -33,7 +35,4 @@ Ejecuta `uninstall.ps1` desde PowerShell. La desinstalación elimina el programa
 ## Seguridad y notas
 NODO solicita permisos de administrador para las operaciones que los necesitan. Revisa cada acción antes de confirmarla y conserva respaldos cuando corresponda. No se garantiza un aumento de FPS: el resultado depende del equipo y debe medirse. Algunas métricas de hardware pueden aparecer como N/D si Windows no expone sensores compatibles.
 
-El instalador descarga el contenido de la rama `main` de este repositorio. Para distribuir una nueva versión, actualiza los archivos de la rama `main`.
-
-## Proyecto
 Repositorio: https://github.com/toncew-sys/NODO

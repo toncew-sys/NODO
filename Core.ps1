@@ -79,12 +79,18 @@ function Initialize-NodoPaths {
     param([Parameter(Mandatory)][ValidateNotNullOrEmpty()][string]$Root)
     $Root = [IO.Path]::GetFullPath($Root)
     if (-not (Test-Path -LiteralPath $Root -PathType Container)) { throw ("No existe la carpeta raiz de NODO: {0}" -f $Root) }
-    $write = $Root
-    if (-not (Test-NodoWritable (Join-Path -Path $Root -ChildPath 'Config'))) {
-        $dataRoot = [Environment]::GetEnvironmentVariable('ProgramData')
-        if ([string]::IsNullOrWhiteSpace($dataRoot)) { $dataRoot = [Environment]::GetFolderPath([System.Environment+SpecialFolder]::CommonApplicationData) }
-        if ([string]::IsNullOrWhiteSpace($dataRoot)) { throw 'No se pudo determinar ProgramData para guardar la configuracion de NODO.' }
-        $write = Join-Path -Path $dataRoot -ChildPath 'NODO'
+    # Si se ejecuta mediante abrir.ps1, guardar datos del usuario fuera de la extraccion temporal.
+    $dataHome = [Environment]::GetEnvironmentVariable('NODO_DATA_HOME')
+    if (-not [string]::IsNullOrWhiteSpace($dataHome)) {
+        $write = [IO.Path]::GetFullPath($dataHome)
+    } else {
+        $write = $Root
+        if (-not (Test-NodoWritable (Join-Path -Path $Root -ChildPath 'Config'))) {
+            $dataRoot = [Environment]::GetEnvironmentVariable('ProgramData')
+            if ([string]::IsNullOrWhiteSpace($dataRoot)) { $dataRoot = [Environment]::GetFolderPath([System.Environment+SpecialFolder]::CommonApplicationData) }
+            if ([string]::IsNullOrWhiteSpace($dataRoot)) { throw 'No se pudo determinar ProgramData para guardar la configuracion de NODO.' }
+            $write = Join-Path -Path $dataRoot -ChildPath 'NODO'
+        }
     }
     $global:NODOPaths = @{
         Root    = $Root
