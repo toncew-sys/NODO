@@ -1,0 +1,12 @@
+{
+  "Theme": "Oscuro",
+  "Sounds": true,
+  "Animations": true,
+  "DecorImage": false,
+  "AutoGameDetect": false,
+  "BoostCloseApps": false,
+  "BoostReopenApps": true,
+  "BoostPauseServices": false,
+  "LastProfile": "Gaming",
+  "StartWithWindows": false
+}

@@ -1,0 +1,5 @@
+{
+  "Gaming":  { "Power": "Ultimate", "GameMode": true,  "MouseAccelOff": true,  "KeyboardHotkeys": true,  "KeyboardFast": false, "DisableGameDVR": false, "XboxButtonOff": false },
+  "Oficina": { "Power": "Balanced", "GameMode": false, "MouseAccelOff": false, "KeyboardHotkeys": false, "KeyboardFast": false, "DisableGameDVR": false, "XboxButtonOff": false },
+  "Ahorro":  { "Power": "Saver",    "GameMode": false, "MouseAccelOff": false, "KeyboardHotkeys": false, "KeyboardFast": false, "DisableGameDVR": false, "XboxButtonOff": false }
+}

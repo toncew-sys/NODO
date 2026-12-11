@@ -1,0 +1,11 @@
+{
+  "Executables": [
+    "valorant-win64-shipping.exe", "cs2.exe", "csgo.exe", "fortniteclient-win64-shipping.exe",
+    "leagueoflegends.exe", "league of legends.exe", "dota2.exe", "eldenring.exe", "gta5.exe", "rdr2.exe",
+    "overwatch.exe", "r5apex.exe", "r5apex_dx12.exe", "destiny2.exe", "cyberpunk2077.exe", "witcher3.exe",
+    "rocketleague.exe", "robloxplayerbeta.exe", "genshinimpact.exe", "tslgame.exe", "cod.exe", "rainbowsix.exe",
+    "minecraft.exe", "terraria.exe", "stardewvalley.exe", "hollow knight.exe", "palworld-win64-shipping.exe"
+  ],
+  "PathHints": [ "\\steamapps\\common\\", "\\Epic Games\\", "\\XboxGames\\", "\\GOG Galaxy\\Games\\", "\\GOG Games\\", "\\Riot Games\\" ],
+  "ExcludeRegex": "steam|epicgames|launcher|crash|helper|webhelper|easyanticheat|eac|battleye|redist|setup|unins|installer|vc_redist|dxsetup|cef|overlay|bootstrap|updater"
+}
