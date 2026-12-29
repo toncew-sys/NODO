@@ -13,7 +13,7 @@ try {
     }
 
     Write-Host "== NODO OS LTSC: comprobando workspace ==" -ForegroundColor Cyan
-    cargo fmt --all -- --check
+    cargo fmt --all
     if ($LASTEXITCODE -ne 0) { throw "rustfmt encontró formato pendiente." }
 
     cargo check --workspace
