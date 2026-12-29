@@ -4,11 +4,10 @@ Reproductor musical web de archivos locales. Interfaz adaptable, biblioteca pers
 
 ## Publicar con GitHub Pages
 
-1. Integra la carpeta `docs/player` en la rama principal.
-2. En GitHub abre **Settings → Pages**.
-3. En **Build and deployment**, selecciona **Deploy from a branch**.
-4. Elige la rama `main` y la carpeta `/docs`, y guarda.
-5. La web quedará disponible en: https://toncew-sys.github.io/NODO/player/
+1. En GitHub abre [Settings → Pages](https://github.com/toncew-sys/NODO/settings/pages).
+2. En **Build and deployment → Source**, selecciona **GitHub Actions** y guarda. Este primer permiso debe activarlo el propietario del repositorio; la conexión de GitHub usada para preparar el código no tiene permiso de administración para crear el sitio Pages.
+3. Abre [Actions → Deploy NODO Player to GitHub Pages](https://github.com/toncew-sys/NODO/actions/workflows/deploy-nodo-player.yml) y pulsa **Run workflow** (rama `main`). También se desplegará automáticamente cuando cambie `docs/player/`.
+4. Cuando el despliegue termine correctamente, la web estará en: https://toncew-sys.github.io/NODO/player/.
 
 ## Uso
 
