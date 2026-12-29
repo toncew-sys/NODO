@@ -95,37 +95,57 @@ impl NodoShell {
 
 impl eframe::App for NodoShell {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
+        // NODO uses a restrained charcoal palette; keep the prototype inside
+        // a normal window until shell-replacement and recovery tests pass.
+        let mut visuals = egui::Visuals::dark();
+        visuals.window_fill = egui::Color32::from_rgb(17, 18, 20);
+        visuals.panel_fill = egui::Color32::from_rgb(12, 13, 15);
+        visuals.extreme_bg_color = egui::Color32::from_rgb(8, 9, 11);
+        visuals.faint_bg_color = egui::Color32::from_rgb(24, 25, 28);
+        visuals.widgets.noninteractive.bg_fill = egui::Color32::from_rgb(20, 21, 24);
+        visuals.widgets.inactive.bg_fill = egui::Color32::from_rgb(29, 30, 34);
+        visuals.widgets.hovered.bg_fill = egui::Color32::from_rgb(43, 44, 49);
+        visuals.widgets.active.bg_fill = egui::Color32::from_rgb(55, 56, 62);
+        visuals.selection.bg_fill = egui::Color32::from_rgb(75, 77, 84);
+        ctx.set_visuals(visuals);
+
         let mut launch: Option<String> = None;
 
         egui::CentralPanel::default()
-            .frame(egui::Frame::default().fill(egui::Color32::from_rgb(13, 17, 26)))
+            .frame(egui::Frame::default().fill(egui::Color32::from_rgb(10, 11, 13)))
             .show(ctx, |ui| {
                 ui.vertical_centered(|ui| {
                     ui.add_space(76.0);
                     ui.heading(
-                        egui::RichText::new("NODO")
-                            .size(58.0)
+                        egui::RichText::new("N")
+                            .size(64.0)
                             .strong()
-                            .color(egui::Color32::from_rgb(235, 240, 250)),
+                            .color(egui::Color32::from_rgb(205, 207, 212)),
+                    );
+                    ui.heading(
+                        egui::RichText::new("NODO")
+                            .size(32.0)
+                            .strong()
+                            .color(egui::Color32::from_rgb(235, 236, 239)),
                     );
                     ui.label(
                         egui::RichText::new("Un sistema. Tu espacio.")
-                            .size(19.0)
-                            .color(egui::Color32::from_rgb(145, 160, 185)),
+                            .size(17.0)
+                            .color(egui::Color32::from_rgb(145, 147, 153)),
                     );
-                    ui.add_space(16.0);
+                    ui.add_space(14.0);
                     ui.label(
-                        egui::RichText::new("NODO OS LTSC · Escritorio en desarrollo")
-                            .color(egui::Color32::from_rgb(105, 125, 155)),
+                        egui::RichText::new("NODO OS LTSC  ·  Escritorio en desarrollo")
+                            .color(egui::Color32::from_rgb(105, 107, 114)),
                     );
                     ui.add_space(30.0);
                     ui.horizontal_wrapped(|ui| {
-                        Self::app_button(ui, "📁 Archivos", "explorer", &mut launch);
-                        Self::app_button(ui, "⚙ Configuración", "settings", &mut launch);
-                        Self::app_button(ui, "▦ Centro de control", "control", &mut launch);
-                        Self::app_button(ui, "✎ Bloc de notas", "notepad", &mut launch);
-                        Self::app_button(ui, "▣ Calculadora", "calculator", &mut launch);
-                        Self::app_button(ui, "▤ Administrador", "tasks", &mut launch);
+                        Self::app_button(ui, "Archivos", "explorer", &mut launch);
+                        Self::app_button(ui, "Configuración", "settings", &mut launch);
+                        Self::app_button(ui, "Centro de control", "control", &mut launch);
+                        Self::app_button(ui, "Notas", "notepad", &mut launch);
+                        Self::app_button(ui, "Calculadora", "calculator", &mut launch);
+                        Self::app_button(ui, "Procesos", "tasks", &mut launch);
                     });
                 });
             });
@@ -133,41 +153,55 @@ impl eframe::App for NodoShell {
         egui::TopBottomPanel::bottom("nodo_taskbar")
             .frame(
                 egui::Frame::default()
-                    .fill(egui::Color32::from_rgb(20, 24, 34))
-                    .inner_margin(egui::Margin::symmetric(16, 9)),
+                    .fill(egui::Color32::from_rgb(17, 18, 21))
+                    .stroke(egui::Stroke::new(1.0, egui::Color32::from_rgb(38, 39, 43)))
+                    .inner_margin(egui::Margin::symmetric(12, 8)),
             )
             .show(ctx, |ui| {
                 ui.horizontal(|ui| {
-                    if ui.button(egui::RichText::new("◆ NODO").strong()).clicked() {
+                    let group_width = 540.0;
+                    let spacer = ((ui.available_width() - group_width) / 2.0).max(0.0);
+                    ui.add_space(spacer);
+
+                    let logo = egui::Button::new(
+                        egui::RichText::new("N")
+                            .size(18.0)
+                            .strong()
+                            .color(egui::Color32::from_rgb(225, 226, 230)),
+                    )
+                    .min_size(egui::vec2(38.0, 34.0));
+                    if ui.add(logo).on_hover_text("Inicio de NODO").clicked() {
                         self.start_open = !self.start_open;
                     }
+
                     ui.separator();
                     Self::app_button(ui, "Archivos", "explorer", &mut launch);
                     Self::app_button(ui, "Notas", "notepad", &mut launch);
-                    Self::app_button(ui, "Calculadora", "calculator", &mut launch);
+                    Self::app_button(ui, "Cálculo", "calculator", &mut launch);
                     Self::app_button(ui, "Control", "control", &mut launch);
+                    Self::app_button(ui, "Procesos", "tasks", &mut launch);
+
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                        if ui.button("◉").on_hover_text("Notificaciones").clicked() {
-                            self.notifications_open = true;
-                        }
-                        if ui.button("⚙").on_hover_text("Configuración").clicked() {
+                        if ui.button("Ajustes").on_hover_text("Configuración").clicked() {
                             self.settings_open = true;
                         }
-                        ui.label("NODO OS · LTSC");
+                        if ui.button("Avisos").on_hover_text("Notificaciones").clicked() {
+                            self.notifications_open = true;
+                        }
                     });
                 });
             });
 
         if self.start_open {
-            egui::Window::new("Inicio")
+            egui::Window::new("NODO · Inicio")
                 .id(egui::Id::new("nodo_start_menu"))
                 .collapsible(false)
                 .resizable(false)
                 .default_pos(egui::pos2(16.0, 245.0))
                 .show(ctx, |ui| {
                     ui.set_min_width(310.0);
-                    ui.heading("Buenas.");
-                    ui.label("¿Qué quieres abrir?");
+                    ui.heading("Inicio");
+                    ui.label("Busca o abre una aplicación.");
                     ui.add_space(8.0);
                     ui.text_edit_singleline(&mut self.search);
                     ui.separator();
@@ -189,7 +223,7 @@ impl eframe::App for NodoShell {
                             }
                         }
                     }
-                    if ui.button("Cerrar menú").clicked() {
+                    if ui.button("Cerrar").clicked() {
                         self.start_open = false;
                     }
                 });
