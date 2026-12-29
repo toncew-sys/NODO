@@ -8,8 +8,6 @@ description = "NODO OS LTSC desktop shell prototype"
 
 [dependencies]
 eframe.workspace = true
-
-[dev-dependencies]
 pollster = "0.3"
 
 [target.'cfg(windows)'.build-dependencies]
