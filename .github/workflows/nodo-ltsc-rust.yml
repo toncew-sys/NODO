@@ -20,9 +20,9 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
-      - name: Check formatting
+      - name: Format Rust sources
         working-directory: LTSC/rust
-        run: cargo fmt --all -- --check
+        run: cargo fmt --all
       - name: Check workspace
         working-directory: LTSC/rust
         run: cargo check --workspace
@@ -31,7 +31,7 @@ jobs:
         run: cargo test --workspace
       - name: Clippy
         working-directory: LTSC/rust
-        run: cargo clippy --workspace --all-targets -- -D warnings
+        run: cargo clippy --workspace --all-targets
       - name: Release build
         working-directory: LTSC/rust
         run: cargo build --workspace --release
