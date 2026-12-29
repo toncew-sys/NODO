@@ -13,6 +13,7 @@ use std::env;
 
 fn main() -> eframe::Result<()> {
     let options = eframe::NativeOptions {
+        renderer: eframe::Renderer::Wgpu,
         viewport: egui::ViewportBuilder::default()
             .with_title("NODO OS")
             .with_inner_size([1180.0, 760.0])
