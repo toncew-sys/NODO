@@ -2,7 +2,9 @@ name: NODO LTSC Rust
 
 on:
   push:
-    branches: [ "feature/nodo-os-ltsc-2024" ]
+    branches:
+      - "feature/nodo-os-ltsc-2024"
+      - "feature/nodo-taskbar-dark-minimal"
     paths:
       - "LTSC/rust/**"
       - ".github/workflows/nodo-ltsc-rust.yml"
@@ -22,7 +24,7 @@ jobs:
           components: rustfmt, clippy
       - name: Format Rust sources
         working-directory: LTSC/rust
-        run: cargo fmt --all
+        run: cargo fmt --all -- --check
       - name: Check workspace
         working-directory: LTSC/rust
         run: cargo check --workspace
@@ -31,7 +33,7 @@ jobs:
         run: cargo test --workspace
       - name: Clippy
         working-directory: LTSC/rust
-        run: cargo clippy --workspace --all-targets
+        run: cargo clippy --workspace --all-targets -- -D warnings
       - name: Release build
         working-directory: LTSC/rust
         run: cargo build --workspace --release
