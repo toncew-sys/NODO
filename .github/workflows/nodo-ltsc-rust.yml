@@ -18,9 +18,26 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
-      - name: Check
+        with:
+          components: rustfmt, clippy
+      - name: Check formatting
+        working-directory: LTSC/rust
+        run: cargo fmt --all -- --check
+      - name: Check workspace
         working-directory: LTSC/rust
         run: cargo check --workspace
+      - name: Unit tests
+        working-directory: LTSC/rust
+        run: cargo test --workspace
+      - name: Clippy
+        working-directory: LTSC/rust
+        run: cargo clippy --workspace --all-targets -- -D warnings
       - name: Release build
         working-directory: LTSC/rust
         run: cargo build --workspace --release
+      - name: Upload executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: nodo-shell-windows-x64
+          path: LTSC/rust/target/release/nodo-shell.exe
+          if-no-files-found: error
