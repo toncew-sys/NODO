@@ -155,7 +155,7 @@ impl eframe::App for NodoShell {
                 egui::Frame::default()
                     .fill(egui::Color32::from_rgb(17, 18, 21))
                     .stroke(egui::Stroke::new(1.0, egui::Color32::from_rgb(38, 39, 43)))
-                    .inner_margin(egui::Margin::symmetric(12, 8)),
+                    .inner_margin(egui::Margin::symmetric(12.0, 8.0)),
             )
             .show(ctx, |ui| {
                 ui.horizontal(|ui| {
