@@ -1,0 +1,26 @@
+name: NODO LTSC Rust
+
+on:
+  push:
+    branches: [ "feature/nodo-os-ltsc-2024" ]
+    paths:
+      - "LTSC/rust/**"
+      - ".github/workflows/nodo-ltsc-rust.yml"
+  pull_request:
+    branches: [ "main" ]
+    paths:
+      - "LTSC/rust/**"
+  workflow_dispatch:
+
+jobs:
+  check-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Check
+        working-directory: LTSC/rust
+        run: cargo check --workspace
+      - name: Release build
+        working-directory: LTSC/rust
+        run: cargo build --workspace --release
