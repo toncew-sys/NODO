@@ -53,3 +53,33 @@ fn calculate(s: &mut CalculatorState) {
     s.pending = None;
     s.reset_next = true;
 }
+
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn adds_two_numbers() {
+        let mut state = CalculatorState {
+            display: "7".into(),
+            accumulator: 5.0,
+            pending: Some('+'),
+            reset_next: false,
+        };
+        calculate(&mut state);
+        assert_eq!(state.display, "12");
+    }
+
+    #[test]
+    fn division_by_zero_is_reported() {
+        let mut state = CalculatorState {
+            display: "0".into(),
+            accumulator: 9.0,
+            pending: Some('÷'),
+            reset_next: false,
+        };
+        calculate(&mut state);
+        assert_eq!(state.display, "Error: división entre cero");
+    }
+}
