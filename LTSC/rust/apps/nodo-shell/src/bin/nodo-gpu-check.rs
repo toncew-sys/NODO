@@ -2,7 +2,7 @@ use eframe::wgpu;
 
 fn main() {
     let instance = wgpu::Instance::new(wgpu::InstanceDescriptor::default());
-    let adapters = instance.enumerate_adapters(wgpu::Backends::all());
+    let adapters = pollster::block_on(instance.enumerate_adapters(wgpu::Backends::all()));
 
     println!("NODO GPU DIAGNOSTIC");
     println!("wgpu adapters found: {}", adapters.len());
@@ -23,7 +23,7 @@ fn main() {
         };
 
         match pollster::block_on(instance.request_adapter(&options)) {
-            Some(adapter) => {
+            Ok(adapter) => {
                 let info = adapter.get_info();
                 println!(
                     "request(force_fallback={force_fallback}): OK name={:?} backend={:?} type={:?}",
@@ -31,7 +31,9 @@ fn main() {
                 );
                 println!("  limits: {:?}", adapter.limits());
             }
-            None => println!("request(force_fallback={force_fallback}): NO ADAPTER"),
+            Err(error) => println!(
+                "request(force_fallback={force_fallback}): NO ADAPTER ({error})"
+            ),
         }
     }
 }
