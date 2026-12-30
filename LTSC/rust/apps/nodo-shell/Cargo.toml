@@ -8,6 +8,6 @@ description = "NODO OS LTSC desktop shell prototype"
 
 [dependencies]
 eframe.workspace = true
-pollster = "1.0"
+egui_backend_selector = { version = "0.0.2", default-features = false, features = ["glow"] }
 
 [target.'cfg(windows)'.build-dependencies]
