@@ -113,9 +113,52 @@ impl eframe::App for NodoShell {
 
         let mut launch: Option<String> = None;
 
+        egui::Panel::bottom("nodo_taskbar")
+            .frame(
+                egui::Frame::default()
+                    .fill(egui::Color32::from_rgb(17, 18, 21))
+                    .stroke(egui::Stroke::new(1.0, egui::Color32::from_rgb(38, 39, 43)))
+                    .inner_margin(egui::Margin::symmetric(12, 8)),
+            )
+            .show(ui, |ui| {
+                ui.horizontal(|ui| {
+                    let group_width = 540.0;
+                    let spacer = ((ui.available_width() - group_width) / 2.0).max(0.0);
+                    ui.add_space(spacer);
+
+                    let logo = egui::Button::new(
+                        egui::RichText::new("N")
+                            .size(18.0)
+                            .strong()
+                            .color(egui::Color32::from_rgb(225, 226, 230)),
+                    )
+                    .min_size(egui::vec2(38.0, 34.0));
+                    if ui.add(logo).on_hover_text("Inicio de NODO").clicked() {
+                        self.start_open = !self.start_open;
+                    }
+
+                    ui.separator();
+                    Self::app_button(ui, "Archivos", "explorer", &mut launch);
+                    Self::app_button(ui, "Notas", "notepad", &mut launch);
+                    Self::app_button(ui, "Cálculo", "calculator", &mut launch);
+                    Self::app_button(ui, "Control", "control", &mut launch);
+                    Self::app_button(ui, "Procesos", "tasks", &mut launch);
+
+                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                        if ui.button("Ajustes").on_hover_text("Configuración").clicked() {
+                            self.settings_open = true;
+                        }
+                        if ui.button("Avisos").on_hover_text("Notificaciones").clicked() {
+                            self.notifications_open = true;
+                        }
+                    });
+                });
+            });
+
+
         egui::CentralPanel::default()
             .frame(egui::Frame::default().fill(egui::Color32::from_rgb(10, 11, 13)))
-            .show(ctx, |ui| {
+            .show(ui, |ui| {
                 ui.vertical_centered(|ui| {
                     ui.add_space(76.0);
                     ui.heading(
@@ -148,48 +191,6 @@ impl eframe::App for NodoShell {
                         Self::app_button(ui, "Notas", "notepad", &mut launch);
                         Self::app_button(ui, "Calculadora", "calculator", &mut launch);
                         Self::app_button(ui, "Procesos", "tasks", &mut launch);
-                    });
-                });
-            });
-
-        egui::TopBottomPanel::bottom("nodo_taskbar")
-            .frame(
-                egui::Frame::default()
-                    .fill(egui::Color32::from_rgb(17, 18, 21))
-                    .stroke(egui::Stroke::new(1.0, egui::Color32::from_rgb(38, 39, 43)))
-                    .inner_margin(egui::Margin::symmetric(12.0, 8.0)),
-            )
-            .show(ctx, |ui| {
-                ui.horizontal(|ui| {
-                    let group_width = 540.0;
-                    let spacer = ((ui.available_width() - group_width) / 2.0).max(0.0);
-                    ui.add_space(spacer);
-
-                    let logo = egui::Button::new(
-                        egui::RichText::new("N")
-                            .size(18.0)
-                            .strong()
-                            .color(egui::Color32::from_rgb(225, 226, 230)),
-                    )
-                    .min_size(egui::vec2(38.0, 34.0));
-                    if ui.add(logo).on_hover_text("Inicio de NODO").clicked() {
-                        self.start_open = !self.start_open;
-                    }
-
-                    ui.separator();
-                    Self::app_button(ui, "Archivos", "explorer", &mut launch);
-                    Self::app_button(ui, "Notas", "notepad", &mut launch);
-                    Self::app_button(ui, "Cálculo", "calculator", &mut launch);
-                    Self::app_button(ui, "Control", "control", &mut launch);
-                    Self::app_button(ui, "Procesos", "tasks", &mut launch);
-
-                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                        if ui.button("Ajustes").on_hover_text("Configuración").clicked() {
-                            self.settings_open = true;
-                        }
-                        if ui.button("Avisos").on_hover_text("Notificaciones").clicked() {
-                            self.notifications_open = true;
-                        }
                     });
                 });
             });
