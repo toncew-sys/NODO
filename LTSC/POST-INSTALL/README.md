@@ -1,60 +1,36 @@
 # NODO OS LTSC — POST-INSTALL
 
-Kit opcional para preparar el equipo después de instalar NODO OS LTSC. No se ejecuta durante la instalación de Windows y no forma parte de la imagen base.
+Kit opcional para preparar el equipo después de instalar NODO OS LTSC. No se ejecuta durante la instalación de Windows ni forma parte de la imagen base.
 
-## Incluido por defecto
+## Instalación rápida
 
-- Git y Visual Studio Code.
-- Rustup, Rust estable y Cargo (el toolchain se configura en el primer uso si hace falta).
-- Python 3.13 y Node.js LTS.
-- PowerShell 7, Windows Terminal y 7-Zip.
-- VLC y Firefox para uso diario.
+1. Inicia sesión con una cuenta que pueda instalar aplicaciones.
+2. Ejecuta `Instalar-Entorno.bat` desde esta carpeta.
+3. Elige instalación estándar o entorno completo.
+4. Vuelve a abrir la terminal al terminar para actualizar PATH.
 
-## Opciones adicionales
+WinGet/App Installer es necesario. Si no está disponible, actualiza **App Installer** desde Microsoft Store.
 
-Ejecuta PowerShell en esta carpeta:
+## Instalación estándar
 
-    .\Install-DevTools.ps1
+Git, Visual Studio Code, Rustup, Rust estable, Cargo, Python 3.13, Node.js LTS/npm, PowerShell 7, Windows Terminal, 7-Zip, VLC y Firefox.
 
-Agregar herramientas para desarrollo nativo y .NET:
+## Entorno completo
 
-    .\Install-DevTools.ps1 -IncludeExtraDevTools -IncludeNativeBuildTools
+Agrega GitHub CLI, CMake, Ninja, .NET SDK 10 y Visual Studio 2022 Build Tools. Para Rust MSVC, abre Visual Studio Installer y confirma Desktop development with C++, MSVC v143 y Windows 10/11 SDK. Build Tools instala el instalador; no garantiza que el workload C++ quede seleccionado.
 
-Instalar extensiones útiles de VS Code:
+## Arquitectura
 
-    .\Install-DevTools.ps1 -InstallVSCodeExtensions
+La edición LTSC documentada es Windows 11 Enterprise LTSC 2024 x64. WinGet selecciona paquetes compatibles con el sistema anfitrión. Para compilar binarios Rust x86 de 32 bits, elige el target i686 en el lanzador. Esto no convierte Windows en 32 bits; para enlazar MSVC x86 hacen falta también sus componentes en Visual Studio Installer.
 
-Abrir la pantalla de controladores opcionales de Windows Update:
+## Extensiones VS Code
 
-    .\Install-DevTools.ps1 -OpenDriverUpdates
+rust-analyzer, C/C++, Python, Pylance, PowerShell y Even Better TOML.
 
-Puedes combinar los parámetros. El script usa WinGet y muestra los paquetes que no se pudieron instalar; revisa los resultados antes de dar el entorno por preparado.
+## Controladores y seguridad
 
-## Dependencias de compilación
+No se instala Driver Booster ni actualizadores genéricos. Usa Windows Update o el fabricante del equipo/componente. No se desactivan Defender, Firewall, UAC, SmartScreen ni Windows Update. No se incluyen activadores ni cracks. El kit no modifica la ISO original. Los registros se guardan en `%LOCALAPPDATA%\NODO-Data\Logs`.
 
-Los instaladores de cada paquete gestionan sus propios prerrequisitos habituales. Para compilar proyectos Rust con el target MSVC se necesita además Visual Studio Build Tools con el workload **Desktop development with C++**, MSVC v143 y un Windows SDK compatible. El paquete de Build Tools instala el instalador; abre Visual Studio Installer y confirma esos componentes.
+## Validación
 
-Para proyectos que usen otros lenguajes o toolchains, instala solo los SDK requeridos por ese proyecto. No conviene llenar una instalación LTSC con todos los SDK, emuladores y runtimes existentes.
-
-## Controladores (drivers)
-
-No se incluye Driver Booster ni otro actualizador genérico. Estas herramientas pueden ofrecer controladores incorrectos, antiguos o de procedencia difícil de verificar. Orden recomendado:
-
-1. Windows Update y sus actualizaciones opcionales de controladores.
-2. Página oficial del fabricante del equipo o de la placa base para chipset, red, audio y firmware.
-3. Sitios oficiales Intel, AMD o NVIDIA para sus componentes, cuando corresponda.
-
-Instala únicamente controladores compatibles con el modelo exacto y crea un punto de restauración antes de cambios importantes. No fuerces actualizaciones de BIOS/firmware desde un instalador genérico.
-
-## Seguridad y alcance
-
-- No desactiva Defender, Firewall, UAC, Windows Update ni servicios esenciales.
-- No cambia políticas de seguridad ni la política de ejecución de PowerShell.
-- No incluye activadores, cracks ni software de procedencia dudosa.
-- No actualiza todos los programas automáticamente sin consentimiento.
-- No modifica la ISO original ni sustituye componentes de Windows.
-- Es seguro volver a ejecutar en el sentido de que WinGet detecta paquetes existentes; aun así, revisa cualquier aviso de instalación.
-
-## Estado
-
-Es un bootstrap inicial pendiente de pruebas en la edición LTSC seleccionada. La disponibilidad de paquetes depende del catálogo de WinGet y de la versión de Windows. No se afirma que las instalaciones o controladores estén verificados hasta probarlos en hardware y en VM.
+Preparado para pruebas; no se declara verificado hasta ejecutarlo en una VM LTSC y probar instalaciones, toolchain Rust, Cargo, PATH, extensiones y una compilación real.
