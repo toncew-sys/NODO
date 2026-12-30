@@ -13,7 +13,7 @@ use std::env;
 
 fn main() -> eframe::Result<()> {
     let options = eframe::NativeOptions {
-        renderer: eframe::Renderer::Wgpu,
+        renderer: eframe::Renderer::Glow,
         viewport: egui::ViewportBuilder::default()
             .with_title("NODO OS")
             .with_inner_size([1180.0, 760.0])
@@ -95,7 +95,8 @@ impl NodoShell {
 }
 
 impl eframe::App for NodoShell {
-    fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
+    fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
+        let ctx = ui.ctx();
         // NODO uses a restrained charcoal palette; keep the prototype inside
         // a normal window until shell-replacement and recovery tests pass.
         let mut visuals = egui::Visuals::dark();
