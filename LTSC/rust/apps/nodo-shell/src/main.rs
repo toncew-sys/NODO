@@ -11,7 +11,7 @@ mod task_manager;
 use eframe::egui;
 use std::env;
 
-fn main() -> eframe::Result<()> {
+fn main() -> Result<(), Box<dyn std::error::Error>> {
     let options = eframe::NativeOptions {
         renderer: eframe::Renderer::Glow,
         viewport: egui::ViewportBuilder::default()
@@ -21,10 +21,10 @@ fn main() -> eframe::Result<()> {
         ..Default::default()
     };
 
-    eframe::run_native(
+    egui_backend_selector::run_app(
         "NODO OS",
         options,
-        Box::new(|_cc| Ok(Box::<NodoShell>::default())),
+        |_ctx, _storage| NodoShell::default(),
     )
 }
 
@@ -94,9 +94,15 @@ impl NodoShell {
     }
 }
 
-impl eframe::App for NodoShell {
-    fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
-        let ctx = ui.ctx();
+impl egui_backend_selector::App for NodoShell {
+    fn ui(
+        &mut self,
+        ui: &mut egui::Ui,
+        backend: egui_backend_selector::BackendInterop<'_>,
+    ) {
+        // Clone the context so auxiliary windows can use it while the root Ui
+        // remains available to both the accelerated and CPU software backends.
+        let ctx = ui.ctx().clone();
         // NODO uses a restrained charcoal palette; keep the prototype inside
         // a normal window until shell-replacement and recovery tests pass.
         let mut visuals = egui::Visuals::dark();
@@ -120,7 +126,7 @@ impl eframe::App for NodoShell {
                     .stroke(egui::Stroke::new(1.0, egui::Color32::from_rgb(38, 39, 43)))
                     .inner_margin(egui::Margin::symmetric(12, 8)),
             )
-            .show(ui, |ui| {
+            .show_inside(ui, |ui| {
                 ui.horizontal(|ui| {
                     let group_width = 540.0;
                     let spacer = ((ui.available_width() - group_width) / 2.0).max(0.0);
@@ -158,7 +164,7 @@ impl eframe::App for NodoShell {
 
         egui::CentralPanel::default()
             .frame(egui::Frame::default().fill(egui::Color32::from_rgb(10, 11, 13)))
-            .show(ui, |ui| {
+            .show_inside(ui, |ui| {
                 ui.vertical_centered(|ui| {
                     ui.add_space(76.0);
                     ui.heading(
@@ -180,7 +186,7 @@ impl eframe::App for NodoShell {
                     );
                     ui.add_space(14.0);
                     ui.label(
-                        egui::RichText::new("NODO OS LTSC  ·  Escritorio en desarrollo")
+                        egui::RichText::new(format!("NODO OS LTSC  ·  Escritorio en desarrollo  ·  Render: {}", backend.backend_name()))
                             .color(egui::Color32::from_rgb(105, 107, 114)),
                     );
                     ui.add_space(30.0);
@@ -201,7 +207,7 @@ impl eframe::App for NodoShell {
                 .collapsible(false)
                 .resizable(false)
                 .default_pos(egui::pos2(16.0, 245.0))
-                .show(ctx, |ui| {
+                .show(&ctx, |ui| {
                     ui.set_min_width(310.0);
                     ui.heading("Inicio");
                     ui.label("Busca o abre una aplicación.");
@@ -247,7 +253,7 @@ impl eframe::App for NodoShell {
         if !self.status.is_empty() {
             egui::Area::new(egui::Id::new("nodo_status"))
                 .anchor(egui::Align2::LEFT_BOTTOM, egui::vec2(16.0, -58.0))
-                .show(ctx, |ui| {
+                .show(&ctx, |ui| {
                     ui.label(&self.status);
                 });
         }
