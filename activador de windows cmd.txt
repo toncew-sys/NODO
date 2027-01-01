@@ -1,0 +1,9 @@
+Activador de Windows (MAS)
+
+Comando para PowerShell (no CMD):
+
+irm https://get.activated.win | iex
+
+Nota: este comando descarga y ejecuta Microsoft Activation Scripts desde Internet. Revisa el proyecto y su código antes de ejecutarlo; úsalo únicamente para activar Windows cuando tengas derecho a esa licencia. No es un comando nativo de CMD.
+
+Proyecto oficial: https://github.com/massgravel/Microsoft-Activation-Scripts
